@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#E53935">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tez Yordam">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Tez Yordam</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --red:#E53935;--red2:#B71C1C;--red3:#FFEBEE;
+  --green:#2E7D32;--green2:#E8F5E9;
+  --blue:#1565C0;--blue2:#E3F2FD;
+  --orange:#E65100;--orange2:#FFF3E0;
+  --gray:#F5F5F5;--gray2:#EEEEEE;--gray3:#9E9E9E;
+  --text:#212121;--text2:#616161;
+  --white:#FFFFFF;
+  --shadow:0 2px 12px rgba(0,0,0,0.10);
+  --shadow2:0 4px 20px rgba(0,0,0,0.13);
+  --radius:14px;--radius2:10px;--radius3:24px;
+}
+html,body{height:100%;background:#F5F5F5;font-family:'Nunito',sans-serif;color:var(--text)}
+#app{display:flex;flex-direction:column;height:100dvh;max-width:480px;margin:0 auto;background:var(--white);position:relative;overflow:hidden}
+
+/* ══ LANG SCREEN ══ */
+#langScreen{position:absolute;inset:0;background:var(--white);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;gap:0}
+.lang-logo{width:90px;height:90px;background:linear-gradient(135deg,var(--red),var(--red2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:20px;box-shadow:0 8px 24px rgba(229,57,53,.3)}
+.lang-title{font-size:26px;font-weight:800;color:var(--text);margin-bottom:6px;text-align:center}
+.lang-sub{font-size:14px;color:var(--gray3);margin-bottom:36px;text-align:center}
+.lang-btns{display:flex;flex-direction:column;gap:12px;width:100%;max-width:300px}
+.lang-btn{display:flex;align-items:center;gap:14px;background:var(--white);border:2px solid var(--gray2);border-radius:var(--radius);padding:16px 20px;cursor:pointer;transition:all .2s;width:100%}
+.lang-btn:active{transform:scale(.97)}
+.lang-btn.selected,.lang-btn:hover{border-color:var(--red);background:var(--red3)}
+.lang-flag{font-size:28px;flex-shrink:0}
+.lang-info{text-align:left}
+.lang-name{font-size:16px;font-weight:700;color:var(--text)}
+.lang-native{font-size:13px;color:var(--gray3)}
+.lang-start{background:linear-gradient(135deg,var(--red),var(--red2));color:white;border:none;border-radius:var(--radius3);padding:16px;font-size:16px;font-weight:700;cursor:pointer;width:100%;max-width:300px;margin-top:8px;box-shadow:0 4px 16px rgba(229,57,53,.35);font-family:'Nunito',sans-serif}
+.lang-start:active{transform:scale(.97)}
+
+/* ══ HEADER ══ */
+.header{background:linear-gradient(135deg,var(--red),var(--red2));color:white;padding:14px 16px 12px;display:flex;align-items:center;gap:11px;flex-shrink:0;box-shadow:0 2px 12px rgba(229,57,53,.25)}
+.h-icon{width:42px;height:42px;background:rgba(255,255,255,.18);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.h-info{flex:1}
+.h-name{font-size:16px;font-weight:800}
+.h-loc{font-size:11px;opacity:.85;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.h-right{display:flex;align-items:center;gap:8px}
+.h-status{font-size:11px;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:16px;display:flex;align-items:center;gap:4px}
+.h-lang-btn{background:rgba(255,255,255,.22);border:none;color:white;border-radius:12px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif}
+.dot{width:7px;height:7px;background:#69F0AE;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ══ URGENT ══ */
+.ubar{background:#B71C1C;color:white;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.ubar-text{font-size:12px;font-weight:600}
+.ubar-btn{background:white;color:var(--red2);border:none;border-radius:16px;padding:6px 14px;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;font-family:'Nunito',sans-serif}
+
+/* ══ TABS ══ */
+.tabs{display:flex;background:white;border-bottom:2px solid var(--gray2);flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:56px;padding:9px 4px 7px;font-size:10px;font-weight:700;color:var(--gray3);text-align:center;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;font-family:'Nunito',sans-serif}
+.tab.active{color:var(--red);border-bottom-color:var(--red)}
+.tab-icon{font-size:18px;display:block;margin-bottom:2px}
+
+/* ══ SCREENS ══ */
+.screen{display:none;flex:1;flex-direction:column;overflow:hidden}
+.screen.show{display:flex}
+
+/* ══ CHAT ══ */
+.msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;background:#FAFAFA;-webkit-overflow-scrolling:touch}
+.msg{max-width:86%;padding:11px 14px;border-radius:18px;font-size:14px;line-height:1.6;word-break:break-word;animation:fi .2s ease}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.bm{background:white;color:var(--text);border-bottom-left-radius:4px;align-self:flex-start;box-shadow:var(--shadow)}
+.um{background:linear-gradient(135deg,var(--red),var(--red2));color:white;border-bottom-right-radius:4px;align-self:flex-end}
+.mt{font-size:10px;opacity:.45;margin-top:5px;text-align:right}
+.typing{display:flex;align-items:center;gap:5px;padding:12px 16px;background:white;border-radius:18px;border-bottom-left-radius:4px;align-self:flex-start;box-shadow:var(--shadow);width:60px}
+.typing span{width:8px;height:8px;background:#BDBDBD;border-radius:50%;animation:bn 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes bn{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-7px)}}
+.isec{background:white;border-top:1px solid var(--gray2);flex-shrink:0;padding-bottom:env(safe-area-inset-bottom,0);box-shadow:0 -2px 10px rgba(0,0,0,.06)}
+.ihint{font-size:12px;color:#BDBDBD;padding:7px 16px 3px;font-weight:600}
+.irow{display:flex;align-items:center;gap:8px;padding:8px 12px 10px}
+#ui{flex:1;border:2px solid var(--gray2);border-radius:22px;padding:10px 16px;font-size:15px;outline:none;background:#FAFAFA;color:var(--text);transition:border-color .2s;font-family:'Nunito',sans-serif}
+#ui:focus{border-color:var(--red);background:white}
+#sb{width:44px;height:44px;background:linear-gradient(135deg,var(--red),var(--red2));border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(229,57,53,.4);transition:transform .15s}
+#sb:active{transform:scale(.9)}
+
+/* ══ MSG CARDS ══ */
+.scard{background:var(--blue2);border:1.5px solid #90CAF9;border-radius:12px;padding:12px 14px;margin:4px 0;font-size:13px;line-height:1.85;color:#0D47A1}
+.acard{background:var(--green2);border:1.5px solid #A5D6A7;border-radius:12px;padding:12px 14px;margin:4px 0;font-size:14px;line-height:1.65;color:#1B5E20}
+.acard h4{font-size:14px;font-weight:800;margin-bottom:6px;color:#1B5E20}
+.wcard{background:var(--orange2);border:1.5px solid #FFCC80;border-radius:12px;padding:12px 14px;margin:4px 0;font-size:14px;line-height:1.65;color:#BF360C}
+.wcard h4{font-size:14px;font-weight:800;margin-bottom:6px}
+.dcard{background:#FFEBEE;border:1.5px solid #EF9A9A;border-radius:12px;padding:12px 14px;margin:4px 0;font-size:14px;line-height:1.65;color:#B71C1C}
+.dcard h4{font-size:14px;font-weight:800;margin-bottom:6px}
+ul{padding-left:18px;margin:6px 0}li{margin-bottom:4px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rbtn{padding:9px 15px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;border:none;text-decoration:none;display:inline-block;transition:opacity .15s;font-family:'Nunito',sans-serif}
+.rbtn:active{opacity:.8}
+.r-red{background:var(--red);color:white}
+.r-green{background:var(--green);color:white}
+.r-blue{background:var(--blue);color:white}
+.r-orange{background:var(--orange);color:white}
+.r-purple{background:#6A1B9A;color:white}
+
+/* ══ SOS ══ */
+.sos-wrap{flex:1;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:14px;background:#FAFAFA}
+.sos-btn{width:176px;height:176px;background:radial-gradient(circle at 38% 35%,#EF5350,#B71C1C);border:none;border-radius:50%;color:white;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 0 0 12px rgba(229,57,53,.12),0 8px 28px rgba(229,57,53,.4);animation:sosPulse 2.5s infinite;flex-shrink:0}
+@keyframes sosPulse{0%,100%{box-shadow:0 0 0 12px rgba(229,57,53,.12),0 8px 28px rgba(229,57,53,.4)}50%{box-shadow:0 0 0 26px rgba(229,57,53,.04),0 8px 28px rgba(229,57,53,.4)}}
+.sos-btn:active{transform:scale(.93)}
+.sos-icon{font-size:46px}.sos-lbl{font-size:22px;font-weight:800}.sos-hint{font-size:12px;opacity:.85}
+.sos-ok{background:var(--green2);border:1.5px solid #A5D6A7;border-radius:12px;padding:12px 16px;width:100%;font-size:13px;color:var(--green);font-weight:700;text-align:center;display:none}
+.loc-card{background:white;border-radius:var(--radius);padding:14px 16px;width:100%;box-shadow:var(--shadow);font-size:13px;line-height:1.9}
+.lct{font-size:14px;font-weight:800;color:var(--red);margin-bottom:8px}
+.lrow{display:flex;align-items:flex-start;gap:9px;margin-bottom:2px}
+.lrow-icon{font-size:16px;width:22px;flex-shrink:0;margin-top:1px}
+.qcalls{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.qc{background:white;border-radius:var(--radius);padding:13px;text-align:center;text-decoration:none;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:5px;transition:background .15s}
+.qc:active{background:var(--gray)}
+.qci{font-size:28px}.qcn{font-size:13px;font-weight:700;color:var(--text)}.qcnum{font-size:13px;color:var(--red);font-weight:800}
+
+/* ══ PULSE CAMERA ══ */
+.pulse-wrap{flex:1;overflow-y:auto;padding:14px;background:#FAFAFA}
+.pulse-card{background:white;border-radius:var(--radius);padding:18px;margin-bottom:12px;box-shadow:var(--shadow);text-align:center}
+.pulse-card h3{font-size:16px;font-weight:800;margin-bottom:8px;color:var(--text)}
+.pulse-desc{font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.6}
+.cam-box{width:140px;height:140px;background:#111;border-radius:50%;margin:0 auto 16px;position:relative;overflow:hidden;border:4px solid var(--red)}
+#pulseVideo{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.cam-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;background:rgba(0,0,0,.3);border-radius:50%}
+.pulse-val{font-size:52px;font-weight:800;color:var(--red);line-height:1}
+.pulse-unit{font-size:14px;color:var(--text2);margin-top:4px}
+.pulse-status{font-size:13px;font-weight:700;margin-top:8px;min-height:20px}
+.pulse-normal{color:var(--green)}.pulse-high{color:var(--red)}.pulse-low{color:var(--orange)}
+.start-pulse-btn{background:linear-gradient(135deg,var(--red),var(--red2));color:white;border:none;border-radius:var(--radius3);padding:13px 32px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 3px 12px rgba(229,57,53,.35);width:100%}
+.stop-pulse-btn{background:var(--gray2);color:var(--text);border:none;border-radius:var(--radius3);padding:13px 32px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;width:100%}
+.reading-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.reading-card{background:white;border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);text-align:center}
+.rc-icon{font-size:26px;margin-bottom:5px}
+.rc-val{font-size:20px;font-weight:800;color:var(--red)}
+.rc-lbl{font-size:12px;color:var(--text2);margin-top:3px}
+.rc-norm{font-size:11px;margin-top:2px;font-weight:600}
+.add-card{background:white;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.add-card h4{font-size:14px;font-weight:800;margin-bottom:12px}
+.inp-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.inp-row label{font-size:13px;color:var(--text2);min-width:90px;font-weight:600}
+.inp-row input{flex:1;border:2px solid var(--gray2);border-radius:10px;padding:9px 12px;font-size:14px;outline:none;font-family:'Nunito',sans-serif;color:var(--text)}
+.inp-row input:focus{border-color:var(--red)}
+.save-btn-full{background:linear-gradient(135deg,var(--red),var(--red2));color:white;border:none;border-radius:var(--radius3);padding:12px;font-size:14px;font-weight:700;cursor:pointer;width:100%;font-family:'Nunito',sans-serif}
+
+/* ══ HOSPITALS / DOCTORS ══ */
+.list-wrap{flex:1;overflow-y:auto;padding:12px;background:#FAFAFA}
+.search-inp{width:100%;border:2px solid var(--gray2);border-radius:22px;padding:10px 16px;font-size:14px;outline:none;background:white;margin-bottom:10px;font-family:'Nunito',sans-serif;color:var(--text)}
+.search-inp:focus{border-color:var(--red)}
+.filter-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.fpill{background:white;border:1.5px solid var(--gray2);border-radius:16px;padding:6px 14px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;flex-shrink:0;font-family:'Nunito',sans-serif;transition:all .15s}
+.fpill.active{background:var(--red);color:white;border-color:var(--red)}
+.item-card{background:white;border-radius:var(--radius);padding:14px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;gap:12px}
+.item-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.item-info{flex:1}
+.item-name{font-size:14px;font-weight:800;color:var(--text);margin-bottom:2px}
+.item-type{font-size:12px;color:var(--red);font-weight:700;margin-bottom:3px}
+.item-meta{font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:7px}
+.item-acts{display:flex;gap:7px;flex-wrap:wrap}
+.iact{padding:7px 12px;border-radius:16px;font-size:12px;font-weight:700;cursor:pointer;border:none;text-decoration:none;display:inline-block;font-family:'Nunito',sans-serif}
+.iact:active{opacity:.8}
+.ia-call{background:var(--green);color:white}
+.ia-map{background:var(--blue);color:white}
+.ia-home{background:var(--red);color:white}
+.ia-msg{background:#6A1B9A;color:white}
+.avail{display:inline-block;font-size:11px;padding:2px 8px;border-radius:8px;font-weight:700}
+.av-y{background:var(--green2);color:var(--green)}.av-n{background:#FFEBEE;color:var(--red2)}
+
+/* ══ PROFILE ══ */
+.prof-wrap{flex:1;overflow-y:auto;background:#FAFAFA}
+.prof-hero{background:linear-gradient(135deg,var(--red),var(--red2));padding:24px 20px 20px;color:white;text-align:center}
+.prof-av{width:72px;height:72px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 12px;border:3px solid rgba(255,255,255,.4)}
+.prof-name{font-size:18px;font-weight:800}
+.prof-sub{font-size:12px;opacity:.8;margin-top:3px}
+.prof-badges{display:flex;gap:7px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.pbadge{background:rgba(255,255,255,.2);border-radius:12px;padding:4px 12px;font-size:12px;font-weight:700}
+.prof-body{padding:14px}
+.sec-card{background:white;border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
+.sec-title{font-size:12px;font-weight:800;color:var(--red);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.prow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--gray2);font-size:14px}
+.prow:last-child{border-bottom:none}
+.plbl{color:var(--text2);font-size:13px}
+.pval{color:var(--text);font-weight:700;text-align:right;max-width:58%;font-size:13px}
+.edit-btn{background:linear-gradient(135deg,var(--red),var(--red2));color:white;border:none;border-radius:22px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;width:100%;margin-top:10px;font-family:'Nunito',sans-serif}
+.pinput{width:100%;border:2px solid var(--gray2);border-radius:10px;padding:10px 13px;font-size:14px;outline:none;margin-bottom:9px;font-family:'Nunito',sans-serif;color:var(--text)}
+.pinput:focus{border-color:var(--red)}
+.save-btn2{background:var(--green);color:white;border:none;border-radius:22px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;width:100%;font-family:'Nunito',sans-serif}
+.cancel-btn{background:none;border:none;color:var(--gray3);font-size:13px;cursor:pointer;width:100%;margin-top:8px;padding:4px;font-family:'Nunito',sans-serif}
+.medrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--gray2)}
+.medrow:last-child{border-bottom:none}
+.med-info{flex:1}
+.med-name{font-size:13px;font-weight:700}
+.med-time{font-size:12px;color:var(--orange);font-weight:600}
+.med-del{background:none;border:none;color:var(--red);font-size:18px;cursor:pointer;padding:2px 6px}
+.add-med{background:var(--blue);color:white;border:none;border-radius:20px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;width:100%;margin-top:10px;font-family:'Nunito',sans-serif}
+.hist-row{font-size:13px;padding:8px 0;border-bottom:1px solid var(--gray2);display:flex;justify-content:space-between;gap:8px}
+.hist-row:last-child{border-bottom:none}
+.hist-date{color:var(--gray3);font-size:11px;white-space:nowrap;font-weight:600}
+.no-data{font-size:13px;color:var(--gray3);text-align:center;padding:16px;font-weight:600}
+.share-btn{background:var(--blue);color:white;border:none;border-radius:22px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;width:100%;font-family:'Nunito',sans-serif}
+
+/* ══ INSTALL BANNER ══ */
+#installBanner{display:none;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#212121;color:white;padding:13px 16px;z-index:9999;align-items:center;gap:10px;border-radius:20px 20px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.3)}
+#installBanner.show{display:flex}
+.ib-ico{font-size:26px;flex-shrink:0}
+.ib-info{flex:1}.ib-t{font-size:14px;font-weight:700}.ib-s{font-size:12px;opacity:.6;margin-top:1px}
+.ib-btn{background:var(--red);color:white;border:none;border-radius:18px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif}
+.ib-x{background:none;border:none;color:white;font-size:22px;cursor:pointer;opacity:.7;padding:2px 6px}
+
+/* mini chart */
+.chart-wrap{background:white;border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.chart-wrap h4{font-size:13px;font-weight:800;margin-bottom:10px}
+.mini-chart{display:flex;align-items:flex-end;gap:4px;height:72px;border-bottom:1px solid var(--gray2);padding-bottom:4px;margin-bottom:6px}
+.bar{border-radius:3px 3px 0 0;flex:1;min-height:4px;background:linear-gradient(to top,var(--red),#EF9A9A);transition:height .3s}
+.bar-b{background:linear-gradient(to top,var(--blue),#90CAF9)}
+.chart-lbls{display:flex;gap:4px;font-size:10px;color:var(--gray3);font-weight:600}
+.chart-lbls span{flex:1;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- INSTALL BANNER -->
+<div id="installBanner">
+  <div class="ib-ico">📲</div>
+  <div class="ib-info"><div class="ib-t" id="ib-title">Ilovani o'rnating</div><div class="ib-s" id="ib-sub">Offline ishlaydi</div></div>
+  <button class="ib-btn" id="installBtn">O'rnatish</button>
+  <button class="ib-x" id="installClose">✕</button>
+</div>
+
+<div id="app">
+
+  <!-- ══ LANG SCREEN ══ -->
+  <div id="langScreen">
+    <div class="lang-logo">🚑</div>
+    <div class="lang-title">Tez Yordam</div>
+    <div class="lang-sub">Tilni tanlang / Выберите язык / Choose language</div>
+    <div class="lang-btns">
+      <button class="lang-btn" onclick="selectLang('uz')" id="lb-uz">
+        <span class="lang-flag">🇺🇿</span>
+        <div class="lang-info"><div class="lang-name">O'zbek tili</div><div class="lang-native">O'zbekcha</div></div>
+      </button>
+      <button class="lang-btn" onclick="selectLang('ru')" id="lb-ru">
+        <span class="lang-flag">🇷🇺</span>
+        <div class="lang-info"><div class="lang-name">Русский язык</div><div class="lang-native">Ruscha</div></div>
+      </button>
+      <button class="lang-btn" onclick="selectLang('en')" id="lb-en">
+        <span class="lang-flag">🇬🇧</span>
+        <div class="lang-info"><div class="lang-name">English</div><div class="lang-native">Inglizcha</div></div>
+      </button>
+    </div>
+    <button class="lang-start" id="langStartBtn" onclick="startApp()">Boshlash →</button>
+  </div>
+
+  <!-- ══ HEADER ══ -->
+  <div class="header">
+    <div class="h-icon">🚑</div>
+    <div class="h-info">
+      <div class="h-name" id="hName">Tez Yordam</div>
+      <div class="h-loc" id="hLoc">📍 Joylashuv aniqlanmoqda...</div>
+    </div>
+    <div class="h-right">
+      <button class="h-lang-btn" onclick="showLang()" id="hLangBtn">🇺🇿 UZ</button>
+      <div class="h-status"><div class="dot"></div><span id="hStatus">Faol</span></div>
+    </div>
+  </div>
+
+  <!-- ══ URGENT ══ -->
+  <div class="ubar">
+    <span class="ubar-text" id="ubarText">⚡ Shoshilinchmi?</span>
+    <a href="tel:103" class="ubar-btn">📞 103</a>
+  </div>
+
+  <!-- ══ TABS ══ -->
+  <div class="tabs" id="tabBar">
+    <div class="tab active" onclick="sw('chat')"><span class="tab-icon">💬</span><span id="t-chat">Bot</span></div>
+    <div class="tab" onclick="sw('sos')"><span class="tab-icon">🆘</span>SOS</div>
+    <div class="tab" onclick="sw('pulse')"><span class="tab-icon">💓</span><span id="t-pulse">Puls</span></div>
+    <div class="tab" onclick="sw('map')"><span class="tab-icon">🏥</span><span id="t-map">Shifoxona</span></div>
+    <div class="tab" onclick="sw('doctors')"><span class="tab-icon">👨‍⚕️</span><span id="t-doc">Shifokor</span></div>
+    <div class="tab" onclick="sw('profile')"><span class="tab-icon">👤</span><span id="t-prof">Profil</span></div>
+  </div>
+
+  <!-- ══ CHAT ══ -->
+  <div class="screen show" id="s-chat">
+    <div class="msgs" id="msgs"></div>
+    <div class="isec">
+      <div class="ihint" id="ihint">📝 Ism va familiya</div>
+      <div class="irow">
+        <input type="text" id="ui" autocomplete="off"/>
+        <button id="sb" onclick="send()">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+            <path d="M22 2L11 13" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SOS ══ -->
+  <div class="screen" id="s-sos">
+    <div class="sos-wrap">
+      <button class="sos-btn" onclick="activateSOS()">
+        <div class="sos-icon">🆘</div>
+        <div class="sos-lbl">SOS</div>
+        <div class="sos-hint" id="sos-hint">1 marta bosing</div>
+      </button>
+      <div class="sos-ok" id="sosOk">✅ Signal yuborildi!</div>
+      <div class="loc-card">
+        <div class="lct" id="sos-title">📍 Sizning ma'lumotlaringiz</div>
+        <div class="lrow"><span class="lrow-icon">🗺️</span><span id="locTxt">Aniqlanmoqda...</span></div>
+        <div class="lrow"><span class="lrow-icon">👤</span><span id="sosName">—</span></div>
+        <div class="lrow"><span class="lrow-icon">📞</span><span id="sosPhone">—</span></div>
+        <div class="lrow"><span class="lrow-icon">🩸</span><span id="sosBlood">—</span></div>
+        <div class="lrow"><span class="lrow-icon">⚠️</span><span id="sosAllergy">—</span></div>
+      </div>
+      <div class="qcalls">
+        <a href="tel:103" class="qc"><div class="qci">🚑</div><div class="qcn" id="qc1">Ambulans</div><div class="qcnum">103</div></a>
+        <a href="tel:101" class="qc"><div class="qci">🚒</div><div class="qcn">O't o'chirish</div><div class="qcnum">101</div></a>
+        <a href="tel:102" class="qc"><div class="qci">👮</div><div class="qcn" id="qc2">Militsiya</div><div class="qcnum">102</div></a>
+        <a href="tel:1003" class="qc"><div class="qci">🏥</div><div class="qcn" id="qc3">Poliklinika</div><div class="qcnum">1003</div></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PULSE / HEALTH ══ -->
+  <div class="screen" id="s-pulse">
+    <div class="pulse-wrap">
+      <div class="reading-grid" id="healthGrid"></div>
+
+      <div class="pulse-card">
+        <h3 id="pulse-title">📷 Kamera orqali puls o'lchash</h3>
+        <p class="pulse-desc" id="pulse-desc">Barmoqingizni orqa kameraga qo'ying. Ilova qon aylanishini aniqlab puls hisoblaydi.</p>
+        <div class="cam-box">
+          <video id="pulseVideo" playsinline muted></video>
+          <div class="cam-overlay" id="camOverlay">👆</div>
+        </div>
+        <div class="pulse-val" id="pulseVal">--</div>
+        <div class="pulse-unit" id="pulseUnit">zarba/daqiqa</div>
+        <div class="pulse-status" id="pulseStatus"></div>
+        <br>
+        <button class="start-pulse-btn" id="startPulseBtn" onclick="startPulse()">📷 O'lchashni boshlash</button>
+        <button class="stop-pulse-btn" id="stopPulseBtn" onclick="stopPulse()" style="display:none;margin-top:8px">⏹ To'xtatish</button>
+      </div>
+
+      <div class="add-card">
+        <h4 id="add-reading-title">➕ Ko'rsatkich qo'shish</h4>
+        <div class="inp-row"><label id="lbl-bp">🩸 Qon bosimi</label><input type="text" id="bpIn" placeholder="120/80" style="width:110px"/></div>
+        <div class="inp-row"><label id="lbl-temp">🌡️ Harorat</label><input type="number" id="tempIn" placeholder="36.6" step="0.1" style="width:110px"/></div>
+        <div class="inp-row"><label id="lbl-weight">⚖️ Vazn (kg)</label><input type="number" id="weightIn" placeholder="70" style="width:110px"/></div>
+        <button class="save-btn-full" onclick="saveReading()" id="save-reading-btn">💾 Saqlash</button>
+      </div>
+
+      <div class="chart-wrap">
+        <h4 id="chart-bp-title">📈 Qon bosimi tarixi</h4>
+        <div class="mini-chart" id="bpChart"></div>
+        <div class="chart-lbls" id="bpDates"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ HOSPITALS ══ -->
+  <div class="screen" id="s-map">
+    <div class="list-wrap">
+      <input class="search-inp" id="hospSearch" placeholder="🔍 Shifoxona qidirish..." oninput="filterHosp()"/>
+      <div class="filter-row" id="hospFilter"></div>
+      <div id="hospList"></div>
+    </div>
+  </div>
+
+  <!-- ══ DOCTORS ══ -->
+  <div class="screen" id="s-doctors">
+    <div class="list-wrap">
+      <input class="search-inp" id="docSearch" placeholder="🔍 Shifokor qidirish..." oninput="filterDocs()"/>
+      <div class="filter-row" id="docFilter"></div>
+      <div id="docList"></div>
+    </div>
+  </div>
+
+  <!-- ══ PROFILE ══ -->
+  <div class="screen" id="s-profile">
+    <div class="prof-wrap">
+      <div class="prof-hero">
+        <div class="prof-av">👤</div>
+        <div class="prof-name" id="pName">Foydalanuvchi</div>
+        <div class="prof-sub" id="pSub">Profil to'ldirilmagan</div>
+        <div class="prof-badges" id="pBadges"></div>
+      </div>
+      <div class="prof-body">
+        <div class="sec-card" id="viewMode">
+          <div class="sec-title" id="sec-info">📋 Shaxsiy ma'lumotlar</div>
+          <div class="prow"><span class="plbl" id="lbl-name">Ism-familiya</span><span class="pval" id="vName">—</span></div>
+          <div class="prow"><span class="plbl" id="lbl-phone">Telefon</span><span class="pval" id="vPhone">—</span></div>
+          <div class="prow"><span class="plbl" id="lbl-addr">Manzil</span><span class="pval" id="vAddress">—</span></div>
+          <div class="prow"><span class="plbl" id="lbl-blood">Qon guruhi</span><span class="pval" id="vBlood">—</span></div>
+          <div class="prow"><span class="plbl" id="lbl-age">Yosh</span><span class="pval" id="vAge">—</span></div>
+          <div class="prow"><span class="plbl" id="lbl-allergy">Allergiya</span><span class="pval" id="vAllergy">—</span></div>
+          <div class="prow"><span class="plbl" id="lbl-chronic">Surunkali kasallik</span><span class="pval" id="vChronic">—</span></div>
+          <button class="edit-btn" onclick="toggleEdit(true)" id="edit-btn-txt">✏️ Tahrirlash</button>
+        </div>
+        <div class="sec-card" id="editMode" style="display:none">
+          <div class="sec-title" id="sec-edit">✏️ Tahrirlash</div>
+          <input class="pinput" id="eN" placeholder="Ism-familiya"/>
+          <input class="pinput" id="eP" placeholder="Telefon" type="tel"/>
+          <input class="pinput" id="eA" placeholder="Manzil"/>
+          <select class="pinput" id="eB">
+            <option value="">Qon guruhini tanlang</option>
+            <option>I (O+)</option><option>I (O-)</option>
+            <option>II (A+)</option><option>II (A-)</option>
+            <option>III (B+)</option><option>III (B-)</option>
+            <option>IV (AB+)</option><option>IV (AB-)</option>
+          </select>
+          <input class="pinput" id="eAg" placeholder="Yosh" type="number"/>
+          <input class="pinput" id="eAl" placeholder="Allergiya"/>
+          <input class="pinput" id="eCh" placeholder="Surunkali kasallik"/>
+          <button class="save-btn2" onclick="saveProf()" id="save-prof-btn">✅ Saqlash</button>
+          <button class="cancel-btn" onclick="toggleEdit(false)" id="cancel-btn-txt">Bekor qilish</button>
+        </div>
+        <div class="sec-card">
+          <div class="sec-title" id="sec-medic">💊 Dori eslatmalari</div>
+          <div id="medicList"><div class="no-data" id="no-medic">Dori qo'shilmagan</div></div>
+          <button class="add-med" onclick="addMedic()" id="add-med-btn">+ Dori qo'shish</button>
+        </div>
+        <div class="sec-card">
+          <div class="sec-title" id="sec-hist">📊 Murojaat tarixi</div>
+          <div id="histList"><div class="no-data" id="no-hist">Tarix yo'q</div></div>
+        </div>
+        <div class="sec-card">
+          <div class="sec-title" id="sec-about">⚙️ Ilova haqida</div>
+          <div class="prow"><span class="plbl">Versiya</span><span class="pval">3.0 Beta</span></div>
+          <div class="prow"><span class="plbl" id="lbl-lang">Til</span><span class="pval" id="currentLangLabel">O'zbek 🇺🇿</span></div>
+          <div class="prow"><span class="plbl">Offline</span><span class="pval">✅ Ha</span></div>
+          <button class="share-btn" onclick="shareApp()" id="share-btn-txt" style="margin-top:10px">📤 Do'stlarga ulashish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- #app -->
+
+<script>
+// ══════════════════════════════════════════════════
+// TRANSLATIONS
+// ══════════════════════════════════════════════════
+const T = {
+  uz: {
+    appName:'Tez Yordam', status:'Faol', urgent:'⚡ Shoshilinchmi?',
+    tabs:['Bot','SOS','Puls','Shifoxona','Shifokor','Profil'],
+    hint0:'📝 Ism va familiya (to\'liq)',hint1:'📞 Telefon raqamingiz',hint2:'📍 Manzilingiz',hint3:'🩺 Kasalingizni yozing',
+    welcome:'Assalomu alaykum! 👋\nMen <b>Tez Yordam</b> — O\'zbekiston №1 tibbiy yordamchisi!\n\n✅ Tibbiy maslahat (offline)\n✅ Yaqin shifoxonalar\n✅ Shifokor uyga chaqirish\n✅ Kamera orqali puls o\'lchash\n✅ SOS — 1 tugma\n\nBoshlash uchun <b>ism-familiyangizni</b> yozing:',
+    welcomeBack:'Xush kelibsiz, <b>{name}</b>! 👋\nKasalingizni yozing — maslahat beraman.',
+    askName:'To\'liq <b>ism va familiya</b> yozing.\n<i>Masalan: Alisher Karimov</i>',
+    thankName:'Rahmat, <b>{name}</b>! 😊\nTelefon raqamingizni yozing:',
+    askPhone:'To\'g\'ri telefon raqam kiriting.',
+    phoneSaved:'✅ Raqam saqlandi!\nManzilingizni yozing:',
+    askAddr:'To\'liqroq manzil kiriting.',
+    dataSaved:'✅ <b>Saqlandi!</b>',
+    askProblem:'Kasalingizni yozing — maslahat beraman! 🏥\n<i>Masalan: qon bosimim yuqori, boshim og\'riyapti...</i>',
+    generalAdvice:'💊 <b>Umumiy maslahat:</b>\n• Dam oling, ko\'p suv iching\n• Isitma bo\'lsa Paracetamol\n• Og\'riq bo\'lsa Ibuprofen\n• Yaxshilanmasa shifokorga boring',
+    callDoc:'Shifokor chaqirilmoqda...', callHome:'Uyga shifokor',
+    callHomeMsg:'Qo\'ng\'iroqda ism va manzilni ayting:',
+    sosTitle:'📍 Sizning ma\'lumotlaringiz', sosHint:'1 marta bosing', sosOk:'✅ Signal yuborildi!',
+    pulseTitle:'📷 Kamera orqali puls o\'lchash',
+    pulseDesc:'Barmoqingizni orqa kameraga qo\'ying.',
+    pulseStart:'📷 O\'lchashni boshlash', pulseStop:'⏹ To\'xtatish',
+    pulseUnit:'zarba/daqiqa', pulseNorm:'✅ Normal puls', pulseHigh:'⚠️ Yuqori — shifokorga boring', pulseLow:'⚠️ Past — dam oling',
+    addReading:'➕ Ko\'rsatkich qo\'shish', saveTxt:'💾 Saqlash', savedOk:'✅ Saqlandi!',
+    bpChart:'📈 Qon bosimi tarixi',
+    secInfo:'📋 Shaxsiy ma\'lumotlar', secEdit:'✏️ Tahrirlash', secMedic:'💊 Dori eslatmalari',
+    secHist:'📊 Murojaat tarixi', secAbout:'⚙️ Ilova haqida',
+    editBtn:'✏️ Tahrirlash', saveProf:'✅ Saqlash', cancelTxt:'Bekor qilish',
+    addMedBtn:'+ Dori qo\'shish', shareTxt:'📤 Do\'stlarga ulashish',
+    noMedic:'Dori qo\'shilmagan', noHist:'Tarix yo\'q',
+    lblName:'Ism-familiya',lblPhone:'Telefon',lblAddr:'Manzil',lblBlood:'Qon guruhi',
+    lblAge:'Yosh',lblAllergy:'Allergiya',lblChronic:'Surunkali kasallik',lblLang:'Til',
+    profSub:'Profil to\'ldirilmagan', langLabel:'O\'zbek 🇺🇿',
+    ibTitle:'Ilovani o\'rnating', ibSub:'Offline ishlaydi',
+    qc1:'Ambulans',qc2:'Militsiya',qc3:'Poliklinika',
+    hospSearch:'🔍 Shifoxona qidirish...',docSearch:'🔍 Shifokor qidirish...',
+    hospTypes:['Barchasi','Davlat','Xususiy','Tez yordam'],
+    docSpecs:['Barchasi','Terapevt','Kardiolog','Nevrolog','Pediatr','Jarroh','Ginekolog','Dermatolog'],
+    callTxt:'📞 Qo\'ng\'iroq',mapTxt:'🗺️ Xarita',navTxt:'🧭 Yo\'l',homeTxt:'🏠 Uyga',msgTxt:'💬 Maslahat',
+    avail:'● Bo\'sh',unavail:'● Band',
+    lbl_bp:'🩸 Qon bosimi',lbl_temp:'🌡️ Harorat',lbl_weight:'⚖️ Vazn (kg)',
+    hc:['Qon bosimi','Harorat','Puls','Vazn'],hcNorm:['Norma: 120/80','Norma: 36-37.5°','Norma: 60-100','So\'nggi'],
+  },
+  ru: {
+    appName:'Скорая Помощь', status:'Активен', urgent:'⚡ Срочно?',
+    tabs:['Бот','SOS','Пульс','Больница','Врач','Профиль'],
+    hint0:'📝 Имя и фамилия (полностью)',hint1:'📞 Номер телефона',hint2:'📍 Ваш адрес',hint3:'🩺 Напишите жалобу',
+    welcome:'Здравствуйте! 👋\nЯ <b>Скорая Помощь</b> — медицинский помощник №1!\n\n✅ Медицинские советы (офлайн)\n✅ Ближайшие больницы\n✅ Вызов врача на дом\n✅ Измерение пульса камерой\n✅ SOS — 1 кнопка\n\nДля начала напишите <b>имя и фамилию</b>:',
+    welcomeBack:'Добро пожаловать, <b>{name}</b>! 👋\nНапишите жалобу — помогу.',
+    askName:'Напишите полное <b>имя и фамилию</b>.\n<i>Например: Иван Иванов</i>',
+    thankName:'Спасибо, <b>{name}</b>! 😊\nНапишите номер телефона:',
+    askPhone:'Введите правильный номер телефона.',
+    phoneSaved:'✅ Номер сохранён!\nНапишите адрес:',
+    askAddr:'Введите более подробный адрес.',
+    dataSaved:'✅ <b>Сохранено!</b>',
+    askProblem:'Напишите жалобу — дам совет! 🏥\n<i>Например: высокое давление, болит голова...</i>',
+    generalAdvice:'💊 <b>Общий совет:</b>\n• Отдыхайте, пейте больше воды\n• При температуре — Парацетамол\n• При боли — Ибупрофен\n• Если не лучше — к врачу',
+    callDoc:'Вызов врача...', callHome:'Врач на дом',
+    callHomeMsg:'При звонке укажите имя и адрес:',
+    sosTitle:'📍 Ваши данные', sosHint:'Нажмите 1 раз', sosOk:'✅ Сигнал отправлен!',
+    pulseTitle:'📷 Измерение пульса камерой',
+    pulseDesc:'Приложите палец к задней камере.',
+    pulseStart:'📷 Начать измерение', pulseStop:'⏹ Остановить',
+    pulseUnit:'уд/мин', pulseNorm:'✅ Пульс в норме', pulseHigh:'⚠️ Высокий — к врачу', pulseLow:'⚠️ Низкий — отдохните',
+    addReading:'➕ Добавить показатель', saveTxt:'💾 Сохранить', savedOk:'✅ Сохранено!',
+    bpChart:'📈 История давления',
+    secInfo:'📋 Личные данные', secEdit:'✏️ Редактировать', secMedic:'💊 Напоминания о лекарствах',
+    secHist:'📊 История обращений', secAbout:'⚙️ О приложении',
+    editBtn:'✏️ Редактировать', saveProf:'✅ Сохранить', cancelTxt:'Отмена',
+    addMedBtn:'+ Добавить лекарство', shareTxt:'📤 Поделиться',
+    noMedic:'Лекарства не добавлены', noHist:'История пуста',
+    lblName:'Имя фамилия',lblPhone:'Телефон',lblAddr:'Адрес',lblBlood:'Группа крови',
+    lblAge:'Возраст',lblAllergy:'Аллергия',lblChronic:'Хроническая болезнь',lblLang:'Язык',
+    profSub:'Профиль не заполнен', langLabel:'Русский 🇷🇺',
+    ibTitle:'Установите приложение', ibSub:'Работает офлайн',
+    qc1:'Скорая',qc2:'Полиция',qc3:'Поликлиника',
+    hospSearch:'🔍 Поиск больниц...',docSearch:'🔍 Поиск врача...',
+    hospTypes:['Все','Гос.','Частная','Скорая'],
+    docSpecs:['Все','Терапевт','Кардиолог','Невролог','Педиатр','Хирург','Гинеколог','Дерматолог'],
+    callTxt:'📞 Позвонить',mapTxt:'🗺️ Карта',navTxt:'🧭 Маршрут',homeTxt:'🏠 На дом',msgTxt:'💬 Совет',
+    avail:'● Свободен',unavail:'● Занят',
+    lbl_bp:'🩸 Давление',lbl_temp:'🌡️ Температура',lbl_weight:'⚖️ Вес (кг)',
+    hc:['Давление','Температура','Пульс','Вес'],hcNorm:['Норма: 120/80','Норма: 36-37.5°','Норма: 60-100','Последний'],
+  },
+  en: {
+    appName:'First Aid', status:'Active', urgent:'⚡ Emergency?',
+    tabs:['Bot','SOS','Pulse','Hospital','Doctor','Profile'],
+    hint0:'📝 Full name',hint1:'📞 Phone number',hint2:'📍 Your address',hint3:'🩺 Describe your problem',
+    welcome:'Hello! 👋\nI\'m <b>First Aid</b> — your personal medical assistant!\n\n✅ Medical advice (offline)\n✅ Nearby hospitals\n✅ Call doctor home\n✅ Camera pulse measurement\n✅ SOS — 1 button\n\nTo start, please write your <b>full name</b>:',
+    welcomeBack:'Welcome back, <b>{name}</b>! 👋\nDescribe your problem — I\'ll help.',
+    askName:'Please write your full <b>name</b>.\n<i>Example: John Smith</i>',
+    thankName:'Thank you, <b>{name}</b>! 😊\nPlease enter your phone number:',
+    askPhone:'Please enter a valid phone number.',
+    phoneSaved:'✅ Phone saved!\nPlease enter your address:',
+    askAddr:'Please enter a more detailed address.',
+    dataSaved:'✅ <b>Saved!</b>',
+    askProblem:'Describe your problem — I\'ll give advice! 🏥\n<i>Example: high blood pressure, headache...</i>',
+    generalAdvice:'💊 <b>General advice:</b>\n• Rest, drink plenty of water\n• For fever — Paracetamol\n• For pain — Ibuprofen\n• If not better — see a doctor',
+    callDoc:'Calling doctor...', callHome:'Home doctor',
+    callHomeMsg:'When calling, mention name and address:',
+    sosTitle:'📍 Your information', sosHint:'Press once', sosOk:'✅ Signal sent!',
+    pulseTitle:'📷 Camera pulse measurement',
+    pulseDesc:'Place your finger on the rear camera.',
+    pulseStart:'📷 Start measuring', pulseStop:'⏹ Stop',
+    pulseUnit:'bpm', pulseNorm:'✅ Normal pulse', pulseHigh:'⚠️ High — see a doctor', pulseLow:'⚠️ Low — rest',
+    addReading:'➕ Add reading', saveTxt:'💾 Save', savedOk:'✅ Saved!',
+    bpChart:'📈 Blood pressure history',
+    secInfo:'📋 Personal info', secEdit:'✏️ Edit', secMedic:'💊 Medicine reminders',
+    secHist:'📊 History', secAbout:'⚙️ About',
+    editBtn:'✏️ Edit', saveProf:'✅ Save', cancelTxt:'Cancel',
+    addMedBtn:'+ Add medicine', shareTxt:'📤 Share app',
+    noMedic:'No medicines added', noHist:'No history',
+    lblName:'Full name',lblPhone:'Phone',lblAddr:'Address',lblBlood:'Blood type',
+    lblAge:'Age',lblAllergy:'Allergy',lblChronic:'Chronic disease',lblLang:'Language',
+    profSub:'Profile not filled', langLabel:'English 🇬🇧',
+    ibTitle:'Install app', ibSub:'Works offline',
+    qc1:'Ambulance',qc2:'Police',qc3:'Clinic',
+    hospSearch:'🔍 Search hospitals...',docSearch:'🔍 Search doctors...',
+    hospTypes:['All','Public','Private','Emergency'],
+    docSpecs:['All','Therapist','Cardiologist','Neurologist','Pediatrician','Surgeon','Gynecologist','Dermatologist'],
+    callTxt:'📞 Call',mapTxt:'🗺️ Map',navTxt:'🧭 Route',homeTxt:'🏠 Home visit',msgTxt:'💬 Advice',
+    avail:'● Available',unavail:'● Busy',
+    lbl_bp:'🩸 Blood pressure',lbl_temp:'🌡️ Temperature',lbl_weight:'⚖️ Weight (kg)',
+    hc:['Blood pressure','Temperature','Pulse','Weight'],hcNorm:['Normal: 120/80','Normal: 36-37.5°','Normal: 60-100','Latest'],
+  }
+};
+
+// Medical DB — all 3 languages inline
+const MDB = {
+  uz:[
+    {w:['nafas','bo\'g\'il'],lv:'d',t:'🚨 NAFAS MUAMMO',a:'Jiddiy holat!',s:['DARHOL 103','O\'tirg\'izib engashtiring','Kiyimlarni bo\'shating','Havo bering'],e:true},
+    {w:['ko\'krak og\'riq','yurak tutish','yurak og\'riq'],lv:'d',t:'🚨 YURAK XURUJIGA SHUBHA',a:'Hayot xavfi!',s:['DARHOL 103','Yotqizing','Aspirin chaynating','Harakatlanmang'],e:true},
+    {w:['hushidan ketdi','behush','yiqildi'],lv:'d',t:'🚨 HUSHIDAN KETISH',a:'Tez harakat!',s:['103 qo\'ng\'iroq','Yon yotqizing','Nafasini tekshiring','Suv bermang'],e:true},
+    {w:['qon ketish','qon oqmoqda','jarohat'],lv:'d',t:'🩸 QON KETISH',a:'To\'xtating!',s:['Kuchli bosib turing','5-10 daqiqa bosing','Yuqori ko\'taring','Ko\'p bo\'lsa 103'],e:true},
+    {w:['bosh og\'riq','boshim og\'riy','migran'],lv:'w',t:'🤕 BOŠ OG\'RIQ',a:'Maslahat:',s:['Tinch xonada yoting','Paracetamol/Ibuprofen','Sovuq narsa qo\'ying','Ko\'p suv iching'],e:false},
+    {w:['harorat','isitma','temperatura','titroq'],lv:'w',t:'🌡️ HARORAT',a:'Maslahat:',s:['Paracetamol iching','Ko\'p suyuqlik','Yupqa kiyim','39.5+ bo\'lsa 103'],e:false},
+    {w:['qorin og\'riq','ich ketish','qayt','ko\'ngil aynish'],lv:'w',t:'🤢 QORIN OG\'RIQ',a:'Maslahat:',s:['Ko\'p suyuqlik','4-6 soat ovqatlanmang','No-shpa iching','O\'ng tomonda kuchli bo\'lsa 103'],e:false},
+    {w:['qon bosimi','bosim yuqori','gipertenziya'],lv:'w',t:'💊 QON BOSIMI',a:'Maslahat:',s:['Tinch yoting','Kaptopril tiling ostiga','15-20 daqiqa kuting','180/120+ bo\'lsa 103'],e:false},
+    {w:['shamollash','yo\'tal','tomoq','burun','gripp'],lv:'n',t:'🤧 SHAMOLLASH',a:'Maslahat:',s:['Iliq choy, limon, asal','Dam oling','Paracetamol','5 kundan ortiq — shifokor'],e:false},
+    {w:['allergiya','toshma','qichishish'],lv:'w',t:'🔴 ALLERGIYA',a:'Maslahat:',s:['Allergendan uzoqlash','Suprastin iching','Sovuq latka','Tomoq shishsa DARHOL 103'],e:false},
+  ],
+  ru:[
+    {w:['дышать','дыхание','задыхаюсь'],lv:'d',t:'🚨 ПРОБЛЕМА С ДЫХАНИЕМ',a:'Критическое состояние!',s:['НЕМЕДЛЕННО 103','Посадите вперёд','Расстегните одежду','Дайте воздух'],e:true},
+    {w:['боль в груди','сердце','сердечный'],lv:'d',t:'🚨 ПОДОЗРЕНИЕ НА ИНФАРКТ',a:'Угроза жизни!',s:['НЕМЕДЛЕННО 103','Уложите больного','Дайте аспирин','Не двигайтесь'],e:true},
+    {w:['потерял сознание','без сознания','упал'],lv:'d',t:'🚨 ПОТЕРЯ СОЗНАНИЯ',a:'Действуйте быстро!',s:['Звоните 103','Уложите на бок','Проверьте дыхание','Не давайте воду'],e:true},
+    {w:['головная боль','голова болит','мигрень'],lv:'w',t:'🤕 ГОЛОВНАЯ БОЛЬ',a:'Совет:',s:['Лягте в тёмной комнате','Парацетамол/Ибупрофен','Холодный компресс','Пейте воду'],e:false},
+    {w:['температура','жар','лихорадка'],lv:'w',t:'🌡️ ТЕМПЕРАТУРА',a:'Совет:',s:['Парацетамол','Больше жидкости','Лёгкая одежда','39.5+ — звоните 103'],e:false},
+    {w:['давление','гипертония','высокое давление'],lv:'w',t:'💊 ДАВЛЕНИЕ',a:'Совет:',s:['Лягте спокойно','Каптоприл под язык','Подождите 15-20 мин','180/120+ — 103'],e:false},
+    {w:['простуда','кашель','горло','насморк'],lv:'n',t:'🤧 ПРОСТУДА',a:'Совет:',s:['Тёплый чай с лимоном','Отдыхайте','Парацетамол','5+ дней — к врачу'],e:false},
+  ],
+  en:[
+    {w:['breathing','breath','suffocating'],lv:'d',t:'🚨 BREATHING PROBLEM',a:'Critical situation!',s:['CALL 103 NOW','Sit upright forward','Loosen clothing','Get fresh air'],e:true},
+    {w:['chest pain','heart attack','heart pain'],lv:'d',t:'🚨 SUSPECTED HEART ATTACK',a:'Life threatening!',s:['CALL 103 NOW','Lay patient down','Chew aspirin','Do not move'],e:true},
+    {w:['headache','head hurts','migraine'],lv:'w',t:'🤕 HEADACHE',a:'Advice:',s:['Rest in dark room','Paracetamol/Ibuprofen','Cold compress','Drink water'],e:false},
+    {w:['fever','temperature','hot'],lv:'w',t:'🌡️ FEVER',a:'Advice:',s:['Take Paracetamol','Drink plenty of fluids','Wear light clothing','39.5°C+ call 103'],e:false},
+    {w:['blood pressure','hypertension','high pressure'],lv:'w',t:'💊 BLOOD PRESSURE',a:'Advice:',s:['Lie down calmly','Take Captopril under tongue','Wait 15-20 min','180/120+ call 103'],e:false},
+    {w:['cold','cough','sore throat','runny nose'],lv:'n',t:'🤧 COLD',a:'Advice:',s:['Warm tea with lemon','Rest at home','Take Paracetamol','5+ days — see doctor'],e:false},
+  ]
+};
+
+const HOSPITALS = [
+  {name:'1-sonli Toshkent Klinik Kasalxonasi',nameRu:'1-я Ташкентская Клиническая Больница',nameEn:'1st Tashkent Clinical Hospital',type:'Davlat',addr:'Amir Temur ko\'chasi, 7',ph:'(71) 233-41-22',dist:'0.8 km',r:'4.2',h:'24/7',lat:41.2995,lng:69.2401},
+  {name:'Ibn Sino nomidagi RSSPTM',nameRu:'РССНПМЦ им. Ибн Сино',nameEn:'Ibn Sino Medical Center',type:'Davlat',addr:'Mirzo Ulug\'bek ko\'chasi, 1',ph:'(71) 262-63-62',dist:'1.2 km',r:'4.5',h:'24/7',lat:41.3111,lng:69.2797},
+  {name:'Toshkent Bolalar Kasalxonasi',nameRu:'Детская Больница Ташкента',nameEn:'Tashkent Children\'s Hospital',type:'Davlat',addr:'Chilonzor ko\'chasi, 4',ph:'(71) 275-13-40',dist:'2.1 km',r:'4.3',h:'24/7',lat:41.2868,lng:69.2163},
+  {name:'Akfa Medline Klinikasi',nameRu:'Клиника Akfa Medline',nameEn:'Akfa Medline Clinic',type:'Xususiy',addr:'Navoiy ko\'chasi, 30',ph:'(71) 200-01-11',dist:'0.5 km',r:'4.7',h:'08:00-22:00',lat:41.2940,lng:69.2840},
+  {name:'Shoshilinch Tibbiy Yordam',nameRu:'Центр Скорой Медпомощи',nameEn:'Emergency Medical Center',type:'Tez yordam',addr:'Yunusobod, 19-kvartal',ph:'103',dist:'1.5 km',r:'4.6',h:'24/7',lat:41.3299,lng:69.3024},
+  {name:'Eurolab Tibbiyot Markazi',nameRu:'Медицинский Центр Eurolab',nameEn:'Eurolab Medical Center',type:'Xususiy',addr:'Amir Temur ko\'chasi, 108B',ph:'(71) 140-03-03',dist:'1.8 km',r:'4.4',h:'07:00-21:00',lat:41.3050,lng:69.2720},
+];
+
+const DOCTORS = [
+  {n:'Dr. Aziz Karimov',s:'Terapevt',sRu:'Терапевт',sEn:'Therapist',e:'12',r:'4.9',p:'80 000',ph:'+998901234567',area:'Yunusobod',av:true,ico:'👨‍⚕️'},
+  {n:'Dr. Malika Rahimova',s:'Kardiolog',sRu:'Кардиолог',sEn:'Cardiologist',e:'15',r:'4.8',p:'120 000',ph:'+998902345678',area:'Mirzo Ulug\'bek',av:true,ico:'👩‍⚕️'},
+  {n:'Dr. Jasur Toshmatov',s:'Nevrolog',sRu:'Невролог',sEn:'Neurologist',e:'10',r:'4.7',p:'100 000',ph:'+998903456789',area:'Chilonzor',av:false,ico:'👨‍⚕️'},
+  {n:'Dr. Dilnoza Yusupova',s:'Pediatr',sRu:'Педиатр',sEn:'Pediatrician',e:'8',r:'4.9',p:'90 000',ph:'+998904567890',area:'Shayxontohur',av:true,ico:'👩‍⚕️'},
+  {n:'Dr. Bobur Ergashev',s:'Jarroh',sRu:'Хирург',sEn:'Surgeon',e:'20',r:'5.0',p:'150 000',ph:'+998905678901',area:'Uchtepa',av:true,ico:'👨‍⚕️'},
+  {n:'Dr. Sarvinoz Nazarova',s:'Ginekolog',sRu:'Гинеколог',sEn:'Gynecologist',e:'11',r:'4.8',p:'110 000',ph:'+998906789012',area:'Yakkasaroy',av:true,ico:'👩‍⚕️'},
+  {n:'Dr. Kamola Xoliqova',s:'Dermatolog',sRu:'Дерматолог',sEn:'Dermatologist',e:'9',r:'4.7',p:'95 000',ph:'+998901234568',area:'Olmazar',av:true,ico:'👩‍⚕️'},
+  {n:'Dr. Sherzod Mirzayev',s:'Nevrolog',sRu:'Невролог',sEn:'Neurologist',e:'14',r:'4.9',p:'130 000',ph:'+998909012345',area:'Sirgali',av:true,ico:'👨‍⚕️'},
+];
+
+// ══════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════
+let lang = localStorage.getItem('tz_lang') || null;
+let prof = JSON.parse(localStorage.getItem('tz_prof')||'{}');
+let medics = JSON.parse(localStorage.getItem('tz_medics')||'[]');
+let hist = JSON.parse(localStorage.getItem('tz_hist')||'[]');
+let readings = JSON.parse(localStorage.getItem('tz_readings')||'[]');
+let chatStep=0, chatData={};
+let curDocSpec='', curHospType='';
+let deferredPrompt=null;
+let pulseStream=null, pulseInterval=null, pulseRunning=false;
+let userLat=null, userLon=null;
+
+function t(key){ return (T[lang]||T.uz)[key]||key; }
+
+// ══════════════════════════════════════════════════
+// LANG
+// ══════════════════════════════════════════════════
+function selectLang(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('lb-'+l).classList.add('selected');
+}
+
+function startApp(){
+  if(!lang){alert('Tilni tanlang / Выберите язык / Choose language');return;}
+  localStorage.setItem('tz_lang',lang);
+  document.getElementById('langScreen').style.display='none';
+  applyLang();
+  initApp();
+}
+
+function showLang(){
+  document.getElementById('langScreen').style.display='flex';
+  if(lang) document.getElementById('lb-'+lang).classList.add('selected');
+}
+
+function applyLang(){
+  const l=T[lang]||T.uz;
+  document.getElementById('hName').textContent=l.appName;
+  document.getElementById('hStatus').textContent=l.status;
+  document.getElementById('ubarText').textContent=l.urgent;
+  document.getElementById('hLangBtn').textContent=lang==='uz'?'🇺🇿 UZ':lang==='ru'?'🇷🇺 RU':'🇬🇧 EN';
+  const tabs=document.querySelectorAll('.tab span[id^="t-"]');
+  const tnames=l.tabs;
+  document.getElementById('t-chat').textContent=tnames[0];
+  document.getElementById('t-pulse').textContent=tnames[2];
+  document.getElementById('t-map').textContent=tnames[3];
+  document.getElementById('t-doc').textContent=tnames[4];
+  document.getElementById('t-prof').textContent=tnames[5];
+  document.getElementById('ui').placeholder=l.hint3;
+  // SOS
+  document.getElementById('sos-title').textContent=l.sosTitle;
+  document.getElementById('sos-hint').textContent=l.sosHint;
+  document.getElementById('sosOk').textContent=l.sosOk;
+  document.getElementById('qc1').textContent=l.qc1;
+  document.getElementById('qc2').textContent=l.qc2;
+  document.getElementById('qc3').textContent=l.qc3;
+  // Pulse
+  document.getElementById('pulse-title').textContent=l.pulseTitle;
+  document.getElementById('pulse-desc').textContent=l.pulseDesc;
+  document.getElementById('startPulseBtn').textContent=l.pulseStart;
+  document.getElementById('stopPulseBtn').textContent=l.pulseStop;
+  document.getElementById('pulseUnit').textContent=l.pulseUnit;
+  document.getElementById('add-reading-title').textContent=l.addReading;
+  document.getElementById('lbl-bp').textContent=l.lbl_bp;
+  document.getElementById('lbl-temp').textContent=l.lbl_temp;
+  document.getElementById('lbl-weight').textContent=l.lbl_weight;
+  document.getElementById('save-reading-btn').textContent=l.saveTxt;
+  document.getElementById('chart-bp-title').textContent=l.bpChart;
+  // Profile
+  document.getElementById('sec-info').textContent=l.secInfo;
+  document.getElementById('sec-edit').textContent=l.secEdit;
+  document.getElementById('sec-medic').textContent=l.secMedic;
+  document.getElementById('sec-hist').textContent=l.secHist;
+  document.getElementById('sec-about').textContent=l.secAbout;
+  document.getElementById('edit-btn-txt').textContent=l.editBtn;
+  document.getElementById('save-prof-btn').textContent=l.saveProf;
+  document.getElementById('cancel-btn-txt').textContent=l.cancelTxt;
+  document.getElementById('add-med-btn').textContent=l.addMedBtn;
+  document.getElementById('share-btn-txt').textContent=l.shareTxt;
+  document.getElementById('lbl-name').textContent=l.lblName;
+  document.getElementById('lbl-phone').textContent=l.lblPhone;
+  document.getElementById('lbl-addr').textContent=l.lblAddr;
+  document.getElementById('lbl-blood').textContent=l.lblBlood;
+  document.getElementById('lbl-age').textContent=l.lblAge;
+  document.getElementById('lbl-allergy').textContent=l.lblAllergy;
+  document.getElementById('lbl-chronic').textContent=l.lblChronic;
+  document.getElementById('lbl-lang').textContent=l.lblLang;
+  document.getElementById('currentLangLabel').textContent=l.langLabel;
+  document.getElementById('no-medic').textContent=l.noMedic;
+  document.getElementById('no-hist').textContent=l.noHist;
+  document.getElementById('hospSearch').placeholder=l.hospSearch;
+  document.getElementById('docSearch').placeholder=l.docSearch;
+  document.getElementById('ib-title').textContent=l.ibTitle;
+  document.getElementById('ib-sub').textContent=l.ibSub;
+  document.getElementById('installBtn').textContent=lang==='uz'?'O\'rnatish':lang==='ru'?'Установить':'Install';
+  document.getElementById('pSub').textContent=l.profSub;
+}
+
+// ══════════════════════════════════════════════════
+// GPS
+// ══════════════════════════════════════════════════
+function getGPS(){
+  if(!navigator.geolocation)return;
+  navigator.geolocation.getCurrentPosition(p=>{
+    userLat=p.coords.latitude.toFixed(5);
+    userLon=p.coords.longitude.toFixed(5);
+    const txt=`${userLat}°N, ${userLon}°E`;
+    document.getElementById('hLoc').textContent='📍 '+txt;
+    document.getElementById('locTxt').textContent=txt;
+  },()=>{
+    document.getElementById('hLoc').textContent='📍 —';
+    document.getElementById('locTxt').textContent='GPS ni yoqing';
+  });
+}
+
+// ══════════════════════════════════════════════════
+// SOS
+// ══════════════════════════════════════════════════
+function activateSOS(){
+  getGPS();
+  document.getElementById('sosName').textContent=prof.name||chatData.name||'—';
+  document.getElementById('sosPhone').textContent=prof.phone||chatData.phone||'—';
+  document.getElementById('sosBlood').textContent=prof.blood||'—';
+  document.getElementById('sosAllergy').textContent=prof.allergy||'—';
+  const el=document.getElementById('sosOk');
+  el.style.display='block';
+  saveHist('🆘 SOS');
+  navigator.vibrate&&navigator.vibrate([300,100,300,100,300]);
+  setTimeout(()=>el.style.display='none',5000);
+}
+
+// ══════════════════════════════════════════════════
+// TABS
+// ══════════════════════════════════════════════════
+function sw(tab){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('show'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('s-'+tab).classList.add('show');
+  const order=['chat','sos','pulse','map','doctors','profile'];
+  document.querySelectorAll('.tab')[order.indexOf(tab)].classList.add('active');
+  if(tab==='doctors'){curDocSpec='';buildDocFilter();filterDocs();}
+  if(tab==='map'){curHospType='';buildHospFilter();filterHosp();}
+  if(tab==='profile') renderProf();
+  if(tab==='pulse') renderHealth();
+  if(tab==='sos') getGPS();
+  if(tab!=='pulse'&&pulseRunning) stopPulse();
+}
+
+// ══════════════════════════════════════════════════
+// CHAT
+// ══════════════════════════════════════════════════
+function gt(){return new Date().toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'})}
+function addMsg(html,isBot){
+  const c=document.getElementById('msgs');
+  const d=document.createElement('div');
+  d.className=isBot?'msg bm':'msg um';
+  d.innerHTML=html.replace(/\n/g,'<br>')+`<div class="mt">${gt()}</div>`;
+  c.appendChild(d);
+  requestAnimationFrame(()=>c.scrollTop=c.scrollHeight);
+}
+function showTyp(){
+  const c=document.getElementById('msgs');
+  const d=document.createElement('div');d.className='typing';d.id='typ';
+  d.innerHTML='<span></span><span></span><span></span>';
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function rmTyp(){const x=document.getElementById('typ');if(x)x.remove();}
+function setHint(i){document.getElementById('ihint').textContent=t('hint'+i);}
+
+function findAdv(text){
+  const s=text.toLowerCase();
+  const db=MDB[lang]||MDB.uz;
+  for(const i of db) for(const w of i.w) if(s.includes(w)) return i;
+  return null;
+}
+
+function infoCard(){
+  const n=chatData.name||prof.name||'—';
+  const p=chatData.phone||prof.phone||'—';
+  const a=chatData.address||prof.address||'—';
+  return `<div class="scard">📋 <b>${n}</b><br>📞 ${p}<br>📍 ${a}</div>`;
+}
+
+function actionBtns(adv){
+  let h=`<div class="btnrow">`;
+  h+=adv&&adv.e?`<a href="tel:103" class="rbtn r-red">🚨 103</a>`:`<a href="tel:103" class="rbtn r-red">📞 103</a>`;
+  h+=`<button class="rbtn r-green" onclick="callDocChat()">${t('callHome')}</button>`;
+  h+=`<button class="rbtn r-blue" onclick="sw('doctors')">👨‍⚕️</button>`;
+  h+=`<button class="rbtn r-purple" onclick="sw('sos')">🆘 SOS</button>`;
+  h+=`</div>`;
+  return h;
+}
+
+function callDocChat(){
+  addMsg(t('callDoc'),false);showTyp();
+  setTimeout(()=>{
+    rmTyp();
+    addMsg(`<div class="acard"><h4>🏥 ${t('callHome')}</h4>${t('callHomeMsg')}</div>${infoCard()}<div class="btnrow"><a href="tel:1003" class="rbtn r-green">📞 1003</a><a href="tel:103" class="rbtn r-red">🚨 103</a></div>`,true);
+  },900);
+}
+
+function processMsg(val){
+  if(chatStep===0){
+    if(val.trim().split(/\s+/).length<2){setTimeout(()=>{rmTyp();addMsg(t('askName'),true);},700);return;}
+    chatData.name=val.trim();chatStep=1;
+    setTimeout(()=>{rmTyp();addMsg(t('thankName').replace('{name}',chatData.name),true);setHint(1);document.getElementById('ui').type='tel';},800);
+  } else if(chatStep===1){
+    if(!/\d{7,}/.test(val.replace(/[\s+\-()\-]/g,''))){setTimeout(()=>{rmTyp();addMsg(t('askPhone'),true);},700);return;}
+    chatData.phone=val.trim();chatStep=2;
+    setTimeout(()=>{rmTyp();addMsg(t('phoneSaved'),true);setHint(2);document.getElementById('ui').type='text';},800);
+  } else if(chatStep===2){
+    if(val.trim().length<5){setTimeout(()=>{rmTyp();addMsg(t('askAddr'),true);},700);return;}
+    chatData.address=val.trim();chatStep=3;
+    if(!prof.name){prof={name:chatData.name,phone:chatData.phone,address:chatData.address};localStorage.setItem('tz_prof',JSON.stringify(prof));}
+    setTimeout(()=>{
+      rmTyp();
+      addMsg(`<div class="scard">${t('dataSaved')}<br>👤 ${chatData.name}<br>📞 ${chatData.phone}<br>📍 ${chatData.address}</div>`,true);
+      setTimeout(()=>{addMsg(t('askProblem'),true);setHint(3);},500);
+    },900);
+  } else {
+    setTimeout(()=>{
+      rmTyp();
+      const adv=findAdv(val);
+      let html='';
+      if(!adv){
+        html=`<div class="acard">${t('generalAdvice')}</div>`;
+      } else {
+        const cc=adv.lv==='d'?'dcard':adv.lv==='w'?'wcard':'acard';
+        html=`<div class="${cc}"><h4>${adv.t}</h4><b>${adv.a}</b><ul>`;
+        for(const s of adv.s) html+=`<li>${s}</li>`;
+        html+=`</ul></div>`;
+      }
+      html+=infoCard()+`<br>`+actionBtns(adv);
+      addMsg(html,true);
+      saveHist(val.length>40?val.slice(0,40)+'...':val);
+    },1100);
+  }
+}
+
+function send(){
+  const inp=document.getElementById('ui');
+  const val=inp.value.trim();
+  if(!val)return;
+  addMsg(val,false);inp.value='';inp.focus();
+  showTyp();processMsg(val);
+}
+document.getElementById('ui').addEventListener('keypress',e=>{if(e.key==='Enter'){e.preventDefault();send();}});
+
+// ══════════════════════════════════════════════════
+// CAMERA PULSE
+// ══════════════════════════════════════════════════
+let pixelHistory=[], lastBeat=0, beatCount=0, measureStart=0;
+
+async function startPulse(){
+  try{
+    pulseStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:160,height:120}});
+    const video=document.getElementById('pulseVideo');
+    video.srcObject=pulseStream;
+    video.play();
+    document.getElementById('camOverlay').style.display='none';
+    document.getElementById('startPulseBtn').style.display='none';
+    document.getElementById('stopPulseBtn').style.display='block';
+    pulseRunning=true;
+    pixelHistory=[];beatCount=0;measureStart=Date.now();
+    document.getElementById('pulseVal').textContent='...';
+    document.getElementById('pulseStatus').textContent='';
+
+    const canvas=document.createElement('canvas');
+    canvas.width=80;canvas.height=60;
+    const ctx=canvas.getContext('2d');
+
+    pulseInterval=setInterval(()=>{
+      if(!pulseRunning)return;
+      ctx.drawImage(video,0,0,80,60);
+      const d=ctx.getImageData(0,0,80,60).data;
+      let r=0;
+      for(let i=0;i<d.length;i+=4) r+=d[i];
+      const avg=r/(d.length/4);
+      pixelHistory.push(avg);
+      if(pixelHistory.length>90) pixelHistory.shift();
+      if(pixelHistory.length>30){
+        const bpm=calcBPM(pixelHistory);
+        if(bpm>40&&bpm<200){
+          document.getElementById('pulseVal').textContent=Math.round(bpm);
+          document.getElementById('pulseUnit').textContent=t('pulseUnit');
+          const st=bpm<60?t('pulseLow'):bpm>100?t('pulseHigh'):t('pulseNorm');
+          const sc=bpm<60?'pulse-low':bpm>100?'pulse-high':'pulse-normal';
+          const el=document.getElementById('pulseStatus');
+          el.textContent=st;el.className='pulse-status '+sc;
+        }
+      }
+    },100);
+  } catch(e){
+    alert(lang==='ru'?'Камера недоступна':lang==='en'?'Camera not available':'Kamera mavjud emas');
+  }
+}
+
+function calcBPM(data){
+  const mean=data.reduce((a,b)=>a+b)/data.length;
+  const norm=data.map(v=>v-mean);
+  let crossings=0;
+  for(let i=1;i<norm.length;i++) if(norm[i-1]<0&&norm[i]>=0) crossings++;
+  return crossings*60/(data.length*0.1);
+}
+
+function stopPulse(){
+  pulseRunning=false;
+  if(pulseInterval){clearInterval(pulseInterval);pulseInterval=null;}
+  if(pulseStream){pulseStream.getTracks().forEach(t=>t.stop());pulseStream=null;}
+  const video=document.getElementById('pulseVideo');
+  video.srcObject=null;
+  document.getElementById('camOverlay').style.display='flex';
+  document.getElementById('startPulseBtn').style.display='block';
+  document.getElementById('stopPulseBtn').style.display='none';
+  const bpm=parseInt(document.getElementById('pulseVal').textContent);
+  if(bpm&&bpm>40&&bpm<200){
+    readings.push({date:new Date().toLocaleDateString('uz-UZ'),bp:'—',temp:'—',pulse:bpm.toString(),weight:'—'});
+    localStorage.setItem('tz_readings',JSON.stringify(readings));
+    renderHealth();
+  }
+}
+
+// ══════════════════════════════════════════════════
+// HEALTH TRACKER
+// ══════════════════════════════════════════════════
+function saveReading(){
+  const bp=document.getElementById('bpIn').value;
+  const temp=document.getElementById('tempIn').value;
+  const weight=document.getElementById('weightIn').value;
+  if(!bp&&!temp&&!weight){alert(lang==='ru'?'Введите хотя бы один показатель':lang==='en'?'Enter at least one value':'Kamida bitta kiriting');return;}
+  const d=new Date();
+  readings.push({date:d.toLocaleDateString('uz-UZ'),bp:bp||'—',temp:temp||'—',pulse:'—',weight:weight||'—'});
+  if(readings.length>30) readings=readings.slice(-30);
+  localStorage.setItem('tz_readings',JSON.stringify(readings));
+  document.getElementById('bpIn').value='';
+  document.getElementById('tempIn').value='';
+  document.getElementById('weightIn').value='';
+  renderHealth();
+  alert(t('savedOk'));
+}
+
+function renderHealth(){
+  const last=readings.length?readings[readings.length-1]:{};
+  const hc=t('hc');const hcn=t('hcNorm');
+  const vals=[last.bp||'—',last.temp?last.temp+'°':'—',last.pulse||'—',last.weight||'—'];
+  const tNum=parseFloat(last.temp||'0');
+  const pNum=parseInt(last.pulse||'0');
+  const tempOk=tNum>=36&&tNum<=37.5;
+  const pulseOk=pNum>=60&&pNum<=100;
+  document.getElementById('healthGrid').innerHTML=`
+    <div class="reading-card"><div class="rc-icon">🩸</div><div class="rc-val">${vals[0]}</div><div class="rc-lbl">${hc[0]}</div><div class="rc-norm" style="color:var(--blue)">${hcn[0]}</div></div>
+    <div class="reading-card"><div class="rc-icon">🌡️</div><div class="rc-val">${vals[1]}</div><div class="rc-lbl">${hc[1]}</div><div class="rc-norm" style="color:${tNum>0?(tempOk?'var(--green)':'var(--red)'):'var(--blue)'}">${tNum>0?(tempOk?'✅':'⚠️'):''} ${hcn[1]}</div></div>
+    <div class="reading-card"><div class="rc-icon">💓</div><div class="rc-val">${vals[2]}</div><div class="rc-lbl">${hc[2]}</div><div class="rc-norm" style="color:${pNum>0?(pulseOk?'var(--green)':'var(--red)'):'var(--blue)'}">${pNum>0?(pulseOk?'✅':'⚠️'):''} ${hcn[2]}</div></div>
+    <div class="reading-card"><div class="rc-icon">⚖️</div><div class="rc-val">${vals[3]}</div><div class="rc-lbl">${hc[3]}</div><div class="rc-norm" style="color:var(--blue)">${hcn[3]}</div></div>
+  `;
+  const bpData=readings.slice(-7).map(r=>parseInt((r.bp||'0').split('/')[0])||0);
+  const dates=readings.slice(-7).map(r=>r.date?r.date.slice(0,5):'');
+  renderChart('bpChart','bpDates',bpData,dates,80,180,'');
+}
+
+function renderChart(cid,did,data,dates,min,max,cls){
+  const c=document.getElementById(cid);
+  const d=document.getElementById(did);
+  if(!data.length||!data.some(v=>v>0)){c.innerHTML=`<div style="font-size:12px;color:#bbb;margin:auto;font-weight:600">${lang==='ru'?'Нет данных':lang==='en'?'No data':'Ma\'lumot yo\'q'}</div>`;d.innerHTML='';return;}
+  const range=max-min||1;
+  c.innerHTML=data.map(v=>`<div class="bar ${cls}" style="height:${v?Math.max(5,Math.round(((v-min)/range)*64)):4}px" title="${v}"></div>`).join('');
+  d.innerHTML=dates.map(dt=>`<span>${dt}</span>`).join('');
+}
+
+// ══════════════════════════════════════════════════
+// HOSPITALS
+// ══════════════════════════════════════════════════
+function buildHospFilter(){
+  const types=t('hospTypes');
+  const f=document.getElementById('hospFilter');
+  f.innerHTML=types.map((tp,i)=>`<div class="fpill${i===0?' active':''}" onclick="setHospType('${tp}',this)">${tp}</div>`).join('');
+}
+function setHospType(tp,el){
+  curHospType=tp===t('hospTypes')[0]?'':tp;
+  document.querySelectorAll('#hospFilter .fpill').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');filterHosp();
+}
+function filterHosp(){
+  const q=(document.getElementById('hospSearch').value||'').toLowerCase();
+  const list=HOSPITALS.filter(h=>{
+    const nm=lang==='ru'?h.nameRu:lang==='en'?h.nameEn:h.name;
+    const mt=!curHospType||h.type===curHospType||t('hospTypes').slice(1).indexOf(curHospType)===-1;
+    const mq=!q||nm.toLowerCase().includes(q)||h.addr.toLowerCase().includes(q);
+    return mt&&mq;
+  });
+  const c=document.getElementById('hospList');
+  const l=t;
+  c.innerHTML=list.map(h=>{
+    const nm=lang==='ru'?h.nameRu:lang==='en'?h.nameEn:h.name;
+    return `<div class="item-card">
+      <div class="item-icon" style="background:#FFEBEE">🏥</div>
+      <div class="item-info">
+        <div class="item-name">${nm}</div>
+        <div class="item-type">${h.type}</div>
+        <div class="item-meta">📍 ${h.addr}<br>⭐ ${h.r} · 🕐 ${h.h} · 📏 ${h.dist}</div>
+        <div class="item-acts">
+          <a href="tel:${h.ph}" class="iact ia-call">${l('callTxt')}</a>
+          <a href="https://maps.google.com/?q=${encodeURIComponent(nm)}" target="_blank" class="iact ia-map">${l('mapTxt')}</a>
+          <a href="https://maps.google.com/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" class="iact" style="background:var(--orange);color:white">${l('navTxt')}</a>
+        </div>
+      </div>
+    </div>`;
+  }).join('')||`<div class="no-data">${lang==='ru'?'Не найдено':lang==='en'?'Not found':'Topilmadi'}</div>`;
+}
+
+// ══════════════════════════════════════════════════
+// DOCTORS
+// ══════════════════════════════════════════════════
+function buildDocFilter(){
+  const specs=t('docSpecs');
+  const f=document.getElementById('docFilter');
+  f.innerHTML=specs.map((sp,i)=>`<div class="fpill${i===0?' active':''}" onclick="setDocSpec('${sp}',this)">${sp}</div>`).join('');
+}
+function setDocSpec(sp,el){
+  curDocSpec=sp===t('docSpecs')[0]?'':sp;
+  document.querySelectorAll('#docFilter .fpill').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');filterDocs();
+}
+function filterDocs(){
+  const q=(document.getElementById('docSearch').value||'').toLowerCase();
+  const list=DOCTORS.filter(d=>{
+    const spec=lang==='ru'?d.sRu:lang==='en'?d.sEn:d.s;
+    const ms=!curDocSpec||d.s===curDocSpec||d.sRu===curDocSpec||d.sEn===curDocSpec;
+    const mq=!q||d.n.toLowerCase().includes(q)||spec.toLowerCase().includes(q)||d.area.toLowerCase().includes(q);
+    return ms&&mq;
+  });
+  const c=document.getElementById('docList');
+  const l=t;
+  c.innerHTML=list.map(d=>{
+    const spec=lang==='ru'?d.sRu:lang==='en'?d.sEn:d.s;
+    const expLabel=lang==='ru'?`${d.e} лет`:lang==='en'?`${d.e} yrs`:`${d.e} yil`;
+    const priceLabel=lang==='ru'?`${d.p} сум / приём`:lang==='en'?`${d.p} UZS / visit`:`${d.p} so'm / qabul`;
+    return `<div class="item-card">
+      <div class="item-icon" style="background:${d.s==='Kardiolog'?'#FFEBEE':d.s==='Pediatr'?'#E8F5E9':d.s==='Nevrolog'?'#E3F2FD':'#FFF3E0'};border-radius:50%">${d.ico}</div>
+      <div class="item-info">
+        <div class="item-name">${d.n}</div>
+        <div class="item-type">${spec}</div>
+        <div class="item-meta">⭐ ${d.r} · 🕐 ${expLabel} · 📍 ${d.area}
+        <span class="avail ${d.av?'av-y':'av-n'}">${d.av?l('avail'):l('unavail')}</span></div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:7px">💵 ${priceLabel}</div>
+        <div class="item-acts">
+          <a href="tel:${d.ph}" class="iact ia-call">${l('callTxt')}</a>
+          <button class="iact ia-home" onclick="reqHome('${d.n}','${d.ph}')">${l('homeTxt')}</button>
+          <button class="iact ia-msg" onclick="msgDoc('${d.n}')">${l('msgTxt')}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('')||`<div class="no-data">${lang==='ru'?'Не найдено':lang==='en'?'Not found':'Topilmadi'}</div>`;
+}
+
+function reqHome(name,phone){
+  sw('chat');
+  setTimeout(()=>{
+    addMsg(`${name} — ${t('homeTxt')}`,false);showTyp();
+    const a=prof.address||chatData.address||'—';
+    setTimeout(()=>{rmTyp();addMsg(`<div class="acard"><h4>🏠 ${t('callHome')}: ${name}</h4>${t('callHomeMsg')}</div><div class="scard">📍 ${a}</div><div class="btnrow"><a href="tel:${phone}" class="rbtn r-green">📞 ${lang==='ru'?'Позвонить':lang==='en'?'Call':'Qo\'ng\'iroq'}</a></div>`,true);},900);
+  },300);
+}
+
+function msgDoc(name){
+  sw('chat');
+  setTimeout(()=>{
+    addMsg(`${name}`,false);showTyp();
+    setTimeout(()=>{rmTyp();addMsg(`<b>${name}</b><br><div class="btnrow"><a href="tel:1003" class="rbtn r-blue">📞 1003</a></div>`,true);},800);
+  },300);
+}
+
+// ══════════════════════════════════════════════════
+// PROFILE
+// ══════════════════════════════════════════════════
+function renderProf(){
+  const p=prof;
+  document.getElementById('pName').textContent=p.name||(lang==='ru'?'Пользователь':lang==='en'?'User':'Foydalanuvchi');
+  document.getElementById('pSub').textContent=p.blood?`${t('lblBlood')}: ${p.blood}`:t('profSub');
+  document.getElementById('vName').textContent=p.name||'—';
+  document.getElementById('vPhone').textContent=p.phone||'—';
+  document.getElementById('vAddress').textContent=p.address||'—';
+  document.getElementById('vBlood').textContent=p.blood||'—';
+  document.getElementById('vAge').textContent=p.age||'—';
+  document.getElementById('vAllergy').textContent=p.allergy||'—';
+  document.getElementById('vChronic').textContent=p.chronic||'—';
+  const badges=[];
+  if(p.blood) badges.push('🩸 '+p.blood);
+  if(p.age) badges.push('🎂 '+p.age);
+  if(medics.length) badges.push('💊 '+medics.length);
+  document.getElementById('pBadges').innerHTML=badges.map(b=>`<div class="pbadge">${b}</div>`).join('');
+  document.getElementById('eN').value=p.name||'';
+  document.getElementById('eP').value=p.phone||'';
+  document.getElementById('eA').value=p.address||'';
+  document.getElementById('eB').value=p.blood||'';
+  document.getElementById('eAg').value=p.age||'';
+  document.getElementById('eAl').value=p.allergy||'';
+  document.getElementById('eCh').value=p.chronic||'';
+  document.getElementById('currentLangLabel').textContent=t('langLabel');
+  const ml=document.getElementById('medicList');
+  ml.innerHTML=medics.length?medics.map((m,i)=>`<div class="medrow"><div class="med-info"><div class="med-name">💊 ${m.name}</div><div class="med-time">⏰ ${m.time} — ${m.dose||'—'}</div></div><button class="med-del" onclick="delMedic(${i})">🗑</button></div>`).join(''):`<div class="no-data">${t('noMedic')}</div>`;
+  const hl=document.getElementById('histList');
+  hl.innerHTML=hist.length?hist.slice(-8).reverse().map(h=>`<div class="hist-row"><span class="hist-text">${h.text}</span><span class="hist-date">${h.date}</span></div>`).join(''):`<div class="no-data">${t('noHist')}</div>`;
+  // SOS sync
+  document.getElementById('sosName').textContent=p.name||chatData.name||'—';
+  document.getElementById('sosPhone').textContent=p.phone||chatData.phone||'—';
+  document.getElementById('sosBlood').textContent=p.blood||'—';
+  document.getElementById('sosAllergy').textContent=p.allergy||'—';
+}
+
+function toggleEdit(on){
+  document.getElementById('viewMode').style.display=on?'none':'block';
+  document.getElementById('editMode').style.display=on?'block':'none';
+}
+
+function saveProf(){
+  prof={name:document.getElementById('eN').value,phone:document.getElementById('eP').value,address:document.getElementById('eA').value,blood:document.getElementById('eB').value,age:document.getElementById('eAg').value,allergy:document.getElementById('eAl').value,chronic:document.getElementById('eCh').value};
+  localStorage.setItem('tz_prof',JSON.stringify(prof));
+  toggleEdit(false);renderProf();
+  alert(t('savedOk'));
+}
+
+function addMedic(){
+  const nm=prompt(lang==='ru'?'Название лекарства:':lang==='en'?'Medicine name:':'Dori nomi:');if(!nm)return;
+  const dose=prompt(lang==='ru'?'Доза:':lang==='en'?'Dose:':'Dozasi:');
+  const time=prompt(lang==='ru'?'Время приёма:':lang==='en'?'Time:':'Vaqti:');if(!time)return;
+  medics.push({name:nm,dose:dose||'',time});
+  localStorage.setItem('tz_medics',JSON.stringify(medics));
+  renderProf();
+}
+
+function delMedic(i){
+  if(!confirm(lang==='ru'?'Удалить?':lang==='en'?'Delete?':'O\'chirish?'))return;
+  medics.splice(i,1);localStorage.setItem('tz_medics',JSON.stringify(medics));renderProf();
+}
+
+function saveHist(text){
+  const d=new Date().toLocaleDateString('uz-UZ');
+  hist.push({text,date:d});if(hist.length>50)hist=hist.slice(-50);
+  localStorage.setItem('tz_hist',JSON.stringify(hist));
+}
+
+function shareApp(){
+  const url=location.href;
+  const msgs={uz:`🚑 Tez Yordam — O'zbekiston tibbiy yordamchisi!\n✅ Offline · 3 tilda · SOS · Shifokorlar\n\n${url}`,ru:`🚑 Скорая Помощь — медицинский помощник!\n✅ Офлайн · 3 языка · SOS · Врачи\n\n${url}`,en:`🚑 First Aid — medical assistant!\n✅ Offline · 3 languages · SOS · Doctors\n\n${url}`};
+  const msg=msgs[lang]||msgs.uz;
+  if(navigator.share){navigator.share({title:t('appName'),text:msg,url}).catch(()=>{});}
+  else{navigator.clipboard&&navigator.clipboard.writeText(url);alert((lang==='ru'?'Ссылка скопирована!':lang==='en'?'Link copied!':'Link nusxalandi!')+'\n\n'+url);}
+}
+
+// ══════════════════════════════════════════════════
+// PWA
+// ══════════════════════════════════════════════════
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredPrompt=e;
+  document.getElementById('installBanner').classList.add('show');
+});
+document.getElementById('installBtn').addEventListener('click',()=>{
+  document.getElementById('installBanner').classList.remove('show');
+  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;}
+});
+document.getElementById('installClose').addEventListener('click',()=>{
+  document.getElementById('installBanner').classList.remove('show');
+});
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if(location.hash==='#sos') setTimeout(()=>sw('sos'),600);
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+function initApp(){
+  getGPS();
+  if(prof.name){chatData={name:prof.name,phone:prof.phone||'',address:prof.address||''};chatStep=3;}
+  setTimeout(()=>{
+    const msg=prof.name?t('welcomeBack').replace('{name}',prof.name):t('welcome');
+    addMsg(msg,true);
+    setHint(prof.name?3:0);
+    if(prof.name) document.getElementById('ui').type='text';
+  },400);
+}
+
+// Auto-start if lang already set
+if(lang){
+  document.getElementById('langScreen').style.display='none';
+  applyLang();
+  initApp();
+}
+</script>
+</body>
+</html>
